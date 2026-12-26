@@ -1,5 +1,19 @@
 # @cyberuni/upx
 
+## 0.4.0
+
+### Minor Changes
+
+- 4546e03: The package moved from `@repobuddy/upx` to `@cyberuni/upx`, and the old name gets no more releases.
+  
+  - Global install: run `npm rm -g @repobuddy/upx` first, then `npm i -g @cyberuni/upx`. Both install a `upx` command, so npm fails with `EEXIST` while the old one is there.
+  - Library use: depend on and import `@cyberuni/upx` instead of `@repobuddy/upx`.
+
+### Patch Changes
+
+- 6b777e4: Start faster: `semver` is bundled into the package instead of loaded as a dependency.
+- Point repository, homepage, and bugs at cyberuni/upx.
+
 ## 0.3.0
 
 ### Minor Changes
