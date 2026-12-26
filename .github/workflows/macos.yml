@@ -34,9 +34,11 @@ jobs:
   verify:
     needs: due
     if: needs.due.outputs.due == 'true'
-    uses: spikyuni/.github/.github/workflows/pnpm-verify.yml@v1
+    uses: repobuddy/.github/.github/workflows/pnpm-verify.yml@v2
     with:
-      codecov: false
+      skip-codecov: true
+      # There is no browser test.
+      skip-playwright: true
       os: '["macos-latest"]'
       # Linux and Windows cover the other Node line on every pull request.
       node-version: '["lts/*"]'
