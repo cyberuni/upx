@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`@repobuddy/upx` is a local-first package runner — see [README.md](./README.md) for what it does and
+`@cyberuni/upx` is a local-first package runner — see [README.md](./README.md) for what it does and
 [packages/upx/.agents/spec/README.md](./packages/upx/.agents/spec/README.md) for the behavioral spec
 that governs it. Every scenario in `packages/upx/.agents/spec/run.feature` maps to a behavior in that
 spec.

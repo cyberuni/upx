@@ -1,4 +1,4 @@
-# @repobuddy/upx
+# @cyberuni/upx
 
 ## 0.3.0
 

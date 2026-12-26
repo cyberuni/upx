@@ -116,7 +116,7 @@ How `upx` turns `<pkg>@<range>` into a running binary:
   harness's plugin folder. A relative folder resolves against the working directory. A missing or empty
   folder is a **fail-loud** error, and so is a separate value that begins with `-`, since that is a
   forgotten folder (`--root=-dir` names one that does). `upx` never discovers roots itself.
-- **Library** — `@repobuddy/upx` exports two synchronous functions, so a Node program needs no `upx` on
+- **Library** — `@cyberuni/upx` exports two synchronous functions, so a Node program needs no `upx` on
   `PATH`. `resolvePackage(spec, { roots })` returns the copy the command would run (`installed`),
   `missing`, or `error`, and runs nothing. `runPackage(spec, { args, roots, localOnly })` does what the
   command does and returns `{ kind: 'exit', code, notice? }`, or `{ kind: 'error', code: 1, message }`

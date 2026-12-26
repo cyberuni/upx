@@ -300,7 +300,7 @@ Feature: upx — the local-first package runner
 
   Scenario: the library resolves and runs a bin with no upx on PATH
     Given no "upx" on PATH
-    When a Node program imports "@repobuddy/upx" and calls resolvePackage("tool-a@^1.0.0")
+    When a Node program imports "@cyberuni/upx" and calls resolvePackage("tool-a@^1.0.0")
     Then it returns kind "installed" with version "1.2.3", the package folder, and the bin's path
     When it calls runPackage("tool-a@^1.0.0", { args: ["build", "--flag"] })
     Then stdout contains "TOOL-A-LOCAL build --flag"

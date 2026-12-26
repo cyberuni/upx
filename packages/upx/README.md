@@ -1,15 +1,15 @@
 # upx
 
 [![CI](https://github.com/cyberuni/upx/actions/workflows/ci.yml/badge.svg)](https://github.com/cyberuni/upx/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@repobuddy/upx)](https://www.npmjs.com/package/@repobuddy/upx)
-[![License](https://img.shields.io/npm/l/@repobuddy/upx)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@cyberuni/upx)](https://www.npmjs.com/package/@cyberuni/upx)
+[![License](https://img.shields.io/npm/l/@cyberuni/upx)](LICENSE)
 
 A local-first package runner. `upx <pkg>@<range>` resolves a semver **range** against the copies
 already installed on the machine and spawns that binary directly, falling back to `npx` only when
 nothing installed satisfies it.
 
 ```sh
-npm i -g @repobuddy/upx
+npm i -g @cyberuni/upx
 
 upx semver@^7 --coerce v1.2
 ```
@@ -87,10 +87,10 @@ must match, and its version must satisfy the range. A folder that does not exist
 
 ## Use it from Node
 
-A Node program can depend on `@repobuddy/upx` and call it directly, with no `upx` on `PATH`:
+A Node program can depend on `@cyberuni/upx` and call it directly, with no `upx` on `PATH`:
 
 ```js
-import { resolvePackage, runPackage } from '@repobuddy/upx'
+import { resolvePackage, runPackage } from '@cyberuni/upx'
 
 const result = runPackage('acme-cli@^1', {
 	args: ['build'],
@@ -131,7 +131,7 @@ would print: a line for each broken copy it skipped, and one on a miss. `runPack
 | Code shipped to unknown machines | `npx <pkg>@<exact>` |
 | A dist-tag (`@latest`, `@next`) | `npx` |
 | A declared dependency in your own package scripts | `node_modules/.bin`, via your package manager |
-| A Node program that has to run another package's CLI | `runPackage` from `@repobuddy/upx` |
+| A Node program that has to run another package's CLI | `runPackage` from `@cyberuni/upx` |
 | The CLI exposes a library API and you control the call site | Import it in-process — no runner at all |
 | An optional step: run a tool only if it's already installed, never download it | `upx --local-only <pkg>@<range>` (exit 127 means "not installed") |
 
@@ -142,7 +142,7 @@ full resolution algorithm, and the tradeoffs in detail.
 
 ## Naming
 
-The package is scoped `@repobuddy/upx` because the unscoped `upx` name on npm belongs to a wrapper
+The package is scoped `@cyberuni/upx` because the unscoped `upx` name on npm belongs to a wrapper
 around [UPX, the executable packer](https://upx.github.io/) — an unrelated tool. The **binary** this
 package installs is still `upx`. If you also use the executable packer, the two will collide on
 `PATH`; install only one of them globally.

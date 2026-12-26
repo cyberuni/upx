@@ -4,7 +4,7 @@ description: Installing the upx bin, and the name collision to know about.
 ---
 
 ```sh
-npm i -g @repobuddy/upx
+npm i -g @cyberuni/upx
 ```
 
 Verify:
@@ -24,7 +24,7 @@ install. Anything that has to work on a machine you do not control should stay o
 
 ## Name collision
 
-The package is scoped `@repobuddy/upx` because the unscoped `upx` name on npm belongs to a wrapper
+The package is scoped `@cyberuni/upx` because the unscoped `upx` name on npm belongs to a wrapper
 around [UPX, the executable packer](https://upx.github.io/) — an unrelated tool.
 
 The **binary** installed here is still `upx`. If you also use the executable packer, the two collide

@@ -58,7 +58,7 @@ silently is worse than stopping.
 
 ## It is not ambient, so it needs a bootstrap
 
-`npx` ships with npm. `upx` exists only after `npm i -g @repobuddy/upx`, and a command word of `upx`
+`npx` ships with npm. `upx` exists only after `npm i -g @cyberuni/upx`, and a command word of `upx`
 fails with `command not found` anywhere that install has not happened.
 
 Keep `npx` as the runner word for anything that must work on a cold machine.
