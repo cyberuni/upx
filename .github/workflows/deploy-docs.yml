@@ -11,12 +11,11 @@ on:
 permissions: {}
 
 jobs:
+  # Pushes the site to the gh-pages branch, which the repository's Pages source must serve.
   deploy:
-    uses: spikyuni/.github/.github/workflows/pnpm-deploy-pages.yml@v1
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-deploy.yml@v2
     permissions:
-      contents: read
-      pages: write
-      id-token: write
+      contents: write # push to gh-pages
     with:
-      build-script: pnpm --filter website build
-      path: apps/web/dist
+      publish-dir: apps/web/dist
+      build-command: pnpm --filter website build
