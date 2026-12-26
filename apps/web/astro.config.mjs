@@ -4,7 +4,8 @@ import { defineConfig } from 'astro/config'
 
 export default defineConfig({
 	site: 'https://cyberuni.github.io',
-	base: '/upx',
+	// A pull request preview is served from a folder of its own. Its workflow names it in `SITE_BASE`.
+	base: process.env.SITE_BASE || '/upx',
 	integrations: [
 		starlight({
 			title: 'upx',
