@@ -1,6 +1,6 @@
 // The test fixture for the library: calls one export of the built package, imported by its public
 // name, and reports what it returned on stderr. Stdout is left to the child.
-import { resolvePackage, runPackage } from '@repobuddy/upx'
+import { resolvePackage, runPackage } from '@cyberuni/upx'
 
 const [call, input] = process.argv.slice(2)
 const args = JSON.parse(input)

@@ -15,8 +15,10 @@ jobs:
   # GitHub is often short of Macs, so nothing here waits for one. macOS takes the same code path as
   # Linux, and the `macos` workflow tests `main` there each night.
   verify:
-    uses: spikyuni/.github/.github/workflows/pnpm-verify.yml@v1
+    uses: repobuddy/.github/.github/workflows/pnpm-verify.yml@v2
     with:
       # `pnpm verify` produces no coverage report to upload.
-      codecov: false
+      skip-codecov: true
+      # There is no browser test.
+      skip-playwright: true
       os: '["ubuntu-latest", "windows-latest"]'

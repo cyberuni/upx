@@ -1,17 +1,25 @@
 # upx
 
-[![CI](https://github.com/spikyuni/upx/actions/workflows/ci.yml/badge.svg)](https://github.com/spikyuni/upx/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@repobuddy/upx)](https://www.npmjs.com/package/@repobuddy/upx)
-[![License](https://img.shields.io/npm/l/@repobuddy/upx)](LICENSE)
+[![CI](https://github.com/cyberuni/upx/actions/workflows/ci.yml/badge.svg)](https://github.com/cyberuni/upx/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@cyberuni/upx)](https://www.npmjs.com/package/@cyberuni/upx)
+[![License](https://img.shields.io/npm/l/@cyberuni/upx)](LICENSE)
 
 A local-first package runner. `upx <pkg>@<range>` resolves a semver **range** against the copies
 already installed on the machine and spawns that binary directly, falling back to `npx` only when
 nothing installed satisfies it.
 
 ```sh
-npm i -g @repobuddy/upx
+npm i -g @cyberuni/upx
 
 upx semver@^7 --coerce v1.2
+```
+
+Moving from `@repobuddy/upx`, the package's earlier name? Remove it first. Both install a `upx`
+command, so npm fails with `EEXIST` while the old one is there.
+
+```sh
+npm rm -g @repobuddy/upx
+npm i -g @cyberuni/upx
 ```
 
 ## Why
@@ -30,7 +38,7 @@ times per run spends seconds of its wall clock inside the runner.
 
 <sub>Node 26.7.0, npm 12.0.2, warm cache, median of 21 runs against `gherkin-cli`. Older claims of a
 10× win were measured against a much slower npm — see
-[Measurements](https://spikyuni.github.io/upx/concepts/measurements/) for the method, and re-run it
+[Measurements](https://cyberuni.github.io/upx/concepts/measurements/) for the method, and re-run it
 before quoting it.</sub>
 
 Matching a **range** rather than an exact version is the point: one global install serves every
@@ -87,10 +95,10 @@ must match, and its version must satisfy the range. A folder that does not exist
 
 ## Use it from Node
 
-A Node program can depend on `@repobuddy/upx` and call it directly, with no `upx` on `PATH`:
+A Node program can depend on `@cyberuni/upx` and call it directly, with no `upx` on `PATH`:
 
 ```js
-import { resolvePackage, runPackage } from '@repobuddy/upx'
+import { resolvePackage, runPackage } from '@cyberuni/upx'
 
 const result = runPackage('acme-cli@^1', {
 	args: ['build'],
@@ -131,18 +139,18 @@ would print: a line for each broken copy it skipped, and one on a miss. `runPack
 | Code shipped to unknown machines | `npx <pkg>@<exact>` |
 | A dist-tag (`@latest`, `@next`) | `npx` |
 | A declared dependency in your own package scripts | `node_modules/.bin`, via your package manager |
-| A Node program that has to run another package's CLI | `runPackage` from `@repobuddy/upx` |
+| A Node program that has to run another package's CLI | `runPackage` from `@cyberuni/upx` |
 | The CLI exposes a library API and you control the call site | Import it in-process — no runner at all |
 | An optional step: run a tool only if it's already installed, never download it | `upx --local-only <pkg>@<range>` (exit 127 means "not installed") |
 
 ## Documentation
 
-[spikyuni.github.io/upx](https://spikyuni.github.io/upx) — the measurements and their method, the
+[cyberuni.github.io/upx](https://cyberuni.github.io/upx) — the measurements and their method, the
 full resolution algorithm, and the tradeoffs in detail.
 
 ## Naming
 
-The package is scoped `@repobuddy/upx` because the unscoped `upx` name on npm belongs to a wrapper
+The package is `@cyberuni/upx`; it was published as `@repobuddy/upx` before. It is scoped because the unscoped `upx` name on npm belongs to a wrapper
 around [UPX, the executable packer](https://upx.github.io/) — an unrelated tool. The **binary** this
 package installs is still `upx`. If you also use the executable packer, the two will collide on
 `PATH`; install only one of them globally.

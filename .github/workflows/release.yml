@@ -7,10 +7,20 @@ on:
 permissions: {}
 
 jobs:
+  # Stops the release when the tarball holds a file that must not ship, or a new runtime dependency.
+  publish-gate:
+    uses: repobuddy/.github/.github/workflows/pnpm-publish-gate.yml@v2
+    permissions:
+      contents: read
+
   # npm trusted publishing names this file, release.yml. Keep the filename.
   release:
-    uses: spikyuni/.github/.github/workflows/pnpm-release.yml@v1
+    needs: publish-gate
+    uses: repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2
     permissions:
-      contents: write
-      pull-requests: write
-      id-token: write
+      contents: write # push the version branch and the tags
+      pull-requests: write # open the version packages PR
+      id-token: write # npm trusted publishing
+      actions: write # approve the runs GitHub holds on the version packages PR
+    with:
+      skip-playwright: true
