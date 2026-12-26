@@ -7,6 +7,14 @@ description: Installing the upx bin, and the name collision to know about.
 npm i -g @cyberuni/upx
 ```
 
+Moving from `@repobuddy/upx`, the package's earlier name? Remove it first. Both install a `upx`
+command, so npm fails with `EEXIST` while the old one is there.
+
+```sh
+npm rm -g @repobuddy/upx
+npm i -g @cyberuni/upx
+```
+
 Verify:
 
 ```sh
@@ -24,7 +32,7 @@ install. Anything that has to work on a machine you do not control should stay o
 
 ## Name collision
 
-The package is scoped `@cyberuni/upx` because the unscoped `upx` name on npm belongs to a wrapper
+The package is `@cyberuni/upx`; it was published as `@repobuddy/upx` before. It is scoped because the unscoped `upx` name on npm belongs to a wrapper
 around [UPX, the executable packer](https://upx.github.io/) — an unrelated tool.
 
 The **binary** installed here is still `upx`. If you also use the executable packer, the two collide

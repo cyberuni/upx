@@ -14,6 +14,14 @@ npm i -g @cyberuni/upx
 upx semver@^7 --coerce v1.2
 ```
 
+Moving from `@repobuddy/upx`, the package's earlier name? Remove it first. Both install a `upx`
+command, so npm fails with `EEXIST` while the old one is there.
+
+```sh
+npm rm -g @repobuddy/upx
+npm i -g @cyberuni/upx
+```
+
 ## Why
 
 `npx <pkg>@<version>` pays roughly **300ms per call** — registry resolution plus spawn — *even when
@@ -142,7 +150,7 @@ full resolution algorithm, and the tradeoffs in detail.
 
 ## Naming
 
-The package is scoped `@cyberuni/upx` because the unscoped `upx` name on npm belongs to a wrapper
+The package is `@cyberuni/upx`; it was published as `@repobuddy/upx` before. It is scoped because the unscoped `upx` name on npm belongs to a wrapper
 around [UPX, the executable packer](https://upx.github.io/) — an unrelated tool. The **binary** this
 package installs is still `upx`. If you also use the executable packer, the two will collide on
 `PATH`; install only one of them globally.
