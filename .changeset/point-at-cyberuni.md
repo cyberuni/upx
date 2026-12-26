@@ -2,4 +2,4 @@
 "@repobuddy/upx": patch
 ---
 
-Point repository, homepage, and bugs at spikyuni/upx.
+Point repository, homepage, and bugs at cyberuni/upx.

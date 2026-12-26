@@ -9,11 +9,11 @@
 		"semver",
 		"exec"
 	],
-	"homepage": "https://spikyuni.github.io/upx/",
-	"bugs": "https://github.com/spikyuni/upx/issues",
+	"homepage": "https://cyberuni.github.io/upx/",
+	"bugs": "https://github.com/cyberuni/upx/issues",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/spikyuni/upx.git",
+		"url": "git+https://github.com/cyberuni/upx.git",
 		"directory": "packages/upx"
 	},
 	"license": "MIT",
