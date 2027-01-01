@@ -24,7 +24,7 @@ export interface RunFs {
 	hasBin(binPath: string): boolean
 	/** Spawns `binPath` with `args`, inheriting stdio; returns the child's exit code. */
 	spawnBin(binPath: string, args: string[]): number
-	/** Spawns `npx` with `args` (the package spec first, then the child args), inheriting stdio;
+	/** Spawns `npx` with `args` (`npx`'s own flags, then the package spec, then the child args), inheriting stdio;
 	 *  returns the child's exit code. */
 	spawnNpx(args: string[]): number
 }
@@ -139,6 +139,9 @@ export interface ParsedArgv {
 	localOnly: boolean
 	/** Every `--root` seen before the spec, in order; absent when there is none. */
 	roots?: string[]
+	/** Every `-y` or `--yes` seen before the spec, as written, for the `npx` fallback; absent when
+	 *  there is none. An installed copy never asks to be installed, so a hit ignores them. */
+	yesFlags?: string[]
 	spec: string | undefined
 	childArgs: string[]
 }
@@ -155,6 +158,7 @@ export function parseArgv(argv: string[]): ParseArgvResult {
 
 	let localOnly = false
 	const roots: string[] = []
+	const yesFlags: string[] = []
 	let i = 0
 	while (i < argv.length) {
 		const token = argv[i]!
@@ -165,6 +169,8 @@ export function parseArgv(argv: string[]): ParseArgvResult {
 		}
 		if (token === '--local-only') {
 			localOnly = true
+		} else if (token === '-y' || token === '--yes') {
+			yesFlags.push(token)
 		} else if (token === '--root' || token.startsWith('--root=')) {
 			const root = token === '--root' ? argv[++i] : token.slice('--root='.length)
 			// `--root --local-only` is a forgotten folder, not a folder named `--local-only`.
@@ -184,6 +190,7 @@ export function parseArgv(argv: string[]): ParseArgvResult {
 
 	const args: ParsedArgv = { help: false, localOnly, spec: argv[i]!, childArgs: argv.slice(i + 1) }
 	if (roots.length > 0) args.roots = roots
+	if (yesFlags.length > 0) args.yesFlags = yesFlags
 	return { ok: true, args }
 }
 
@@ -217,12 +224,14 @@ export function brokenCopyNotice(pkg: string, install: Install): string {
 	return `upx: skipped ${pkg}@${install.version} in ${install.dir}, its bin file is missing`
 }
 
-export const HELP_TEXT = `Usage: upx [--local-only] [--root <dir>]… <pkg>@<range> [args…]
+export const HELP_TEXT = `Usage: upx [-y] [--local-only] [--root <dir>]… <pkg>@<range> [args…]
 
 Runs a package's CLI from a local or global install matching <range>, falling
 back to npx when nothing installed satisfies it.
 
 Options:
+  -y, --yes     Passed to npx on a miss, so it installs without asking. An
+                installed copy runs the same with or without it.
   --local-only  Never fall back to npx. Exit 127 when no installed copy
                 satisfies <range>.
   --root <dir>  Also search <dir>, after local and global installs. <dir> is
@@ -284,12 +293,14 @@ export interface RunSpecOptions {
 	args: string[]
 	roots: string[]
 	localOnly: boolean
+	/** Flags for `npx` itself, placed ahead of the package spec on a miss. */
+	yesFlags?: string[]
 }
 
 /** Resolves `spec` and runs what it names, or falls back to npx with the spec exactly as given. */
 export function runSpec(
 	spec: string,
-	{ args, roots, localOnly }: RunSpecOptions,
+	{ args, roots, localOnly, yesFlags = [] }: RunSpecOptions,
 	fs: RunFs,
 ): Exclude<RunOutcome, { kind: 'help' }> {
 	const found = resolveSpec(spec, roots, fs)
@@ -303,7 +314,7 @@ export function runSpec(
 		return { kind: 'exit', code: 127, notice: withSkipped(notice) }
 	}
 
-	const code = fs.spawnNpx([bare ? pkg : `${pkg}@${range}`, ...args])
+	const code = fs.spawnNpx([...yesFlags, bare ? pkg : `${pkg}@${range}`, ...args])
 	const notice = distTag ? distTagNotice(pkg, range) : fallbackNotice(pkg, range)
 	return { kind: 'exit', code, notice: withSkipped(notice) }
 }
@@ -314,6 +325,6 @@ export function runUpx(argv: string[], fs: RunFs): RunOutcome {
 	if (!parsed.ok) return { kind: 'error', message: parsed.error }
 	if (parsed.args.help) return { kind: 'help', text: HELP_TEXT }
 
-	const { spec, childArgs, localOnly, roots = [] } = parsed.args
-	return runSpec(spec!, { args: childArgs, roots, localOnly }, fs)
+	const { spec, childArgs, localOnly, roots = [], yesFlags } = parsed.args
+	return runSpec(spec!, { args: childArgs, roots, localOnly, yesFlags }, fs)
 }

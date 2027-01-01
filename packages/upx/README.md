@@ -63,6 +63,17 @@ caller pinned to that major.
 `upx` installs nothing. It is a transparent exec wrapper: the child owns stdout, stderr, and the exit
 code.
 
+## `-y` and `--yes`
+
+`upx` accepts `npx`'s `-y` and `--yes` before the package spec, so `npx -y <pkg>@<range>` still works
+when `npx` is replaced with `upx`. On a miss the flag is passed to `npx`, which then installs without
+asking. An installed copy runs the same with or without it. After the package spec, the flag belongs
+to the child.
+
+```sh
+upx -y cowsay@^1 hi
+```
+
 ## `--local-only`
 
 Some steps are optional: "if tool X is installed, ask it something; otherwise skip." Plain `upx`

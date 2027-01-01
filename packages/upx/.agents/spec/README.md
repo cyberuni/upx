@@ -57,7 +57,7 @@ How `upx` turns `<pkg>@<range>` into a running binary:
    inheriting stdio, and exit with the child's exit code. A binary without its execute bit, as a copy
    npm did not install may be, runs through the interpreter its `#!` line names. On no match, run `npx` with the package spec
    **exactly as given** (`npx <pkg>` for a bare package, `npx <pkg>@<range>` otherwise) plus the child
-   arguments, pass the npx child's exit code through, and print the fallback notice — unless `--local-only`
+   arguments, with any leading `-y` or `--yes` ahead of the spec, pass the npx child's exit code through, and print the fallback notice — unless `--local-only`
    was given, in which case `upx` never runs `npx` on a miss: it prints a one-line notice (same fixed
    prefix, naming why npx was skipped) and exits **127**, the shell's "command not found" code, so
    callers can tell "nothing installed" apart from any non-zero exit the child itself could produce.
@@ -103,6 +103,10 @@ How `upx` turns `<pkg>@<range>` into a running binary:
   spec is a **fail-loud** error.
 - **Fail-loud on bad input** — no package spec, a malformed spec, an ambiguous/absent bin, or an unknown
   leading flag exits non-zero with a structured stderr error; `upx` never guesses.
+- **`-y` / `--yes`** — leading flags that `npx` also accepts, so a call moves from `npx` to `upx` by
+  changing the command word. An installed copy runs the same with or without them. On a miss each is
+  passed to `npx` as written, ahead of the package spec, so it installs without asking. One after the
+  package spec belongs to the child.
 - **`--local-only`** — a leading flag (before the package spec; one appearing after it belongs to the
   child). Resolution is identical to the default (parse → classify → nearest local → global → bin
   resolution, including its fail-loud errors); on a hit it spawns transparently exactly as without the
@@ -149,6 +153,7 @@ Every scenario in [`run.feature`](./run.feature) maps to one of these behaviors:
 | **scoped packages** | `@scope/pkg@range` parses on the last `@` and resolves |
 | **argument boundary** | flag after the spec → child; unknown flag before the spec → fail loud |
 | **fail-loud** | missing / unparseable spec exits non-zero with an `error:` structured message |
+| **`-y` / `--yes`** | accepted before the spec; installed copy runs without it; npx fallback receives it ahead of the spec; one after the spec is forwarded to the child |
 | **`--local-only`** | hit runs local/global exactly as default; miss exits 127 with a `skipped npx (--local-only)` notice and never invokes npx; a dist-tag under it is always a miss; the global lookup makes no registry request; a `--local-only` after the spec is forwarded to the child |
 | **extra roots** | a root that is the package and one that contains it both resolve; unsatisfying version, other package, and absent folder are skipped; local and global preferred; missing folder fails loud |
 | **library** | built package resolves and runs with no `upx` on PATH; extra roots; npx fallback returns the notice; `localOnly` miss is 127 with no registry request; errors carry code 1 |
