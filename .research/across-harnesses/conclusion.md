@@ -177,7 +177,7 @@ bootstrap for a native binary. O2 is optional duplication. Repo home: **`cyber-u
 | POSIX spawn | `exec` | yes | if `spawnSync` works | `spawnSync` |
 | Windows shebang / PATHEXT / `cmd.exe` `^` | **No** | rewrite | tsn has **no Windows prebuilts** | **already shipped** |
 | Keep TypeScript source | no | no | **yes** | yes |
-| `upx`'s own cold start | ~ms | ~ms | ~ms | Node VM (part of 106ms vs 68ms `.bin`) |
+| `upx`'s own cold start | ~ms | ~ms | ~ms | Node VM (part of 104ms vs 57ms `.bin`) |
 
 A native `upx` still needs a JS runtime on PATH to *spawn a JavaScript target bin*, and phase 1
 needs `npx` on PATH for a miss. Neither requires publishing `upx` to npm.

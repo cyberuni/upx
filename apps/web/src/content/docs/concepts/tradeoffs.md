@@ -37,7 +37,7 @@ A miss runs `npx`, so on a cold cache with parallel callers the
 often, because hits skip it.
 
 Worse, a miss is *slower than not using `upx` at all*: it pays `upx`'s start-up and then the full
-`npx` cost. [Measured](../measurements/) at 701ms against 315ms for calling `npx` directly. Point
+`npx` cost. [Measured](../measurements/) at 602ms against 484ms for calling `npx` directly. Point
 `upx` at ranges you expect to hit. A range that usually misses is a pessimisation, not an
 optimisation.
 

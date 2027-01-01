@@ -11,10 +11,10 @@ skills and scripts.
 
 ## Why it exists
 
-`npx <pkg>@<version>` pays ~300ms per call — registry resolution plus spawn — **even when the package
+`npx <pkg>@<version>` pays ~484ms per call — registry resolution plus spawn — **even when the package
 is already cached**, and `npx` never reuses a **global** install. A skill that shells out to a CLI
 dozens of times per run pays that cost every time. `upx` resolves the requested range against
-installed packages and spawns the local binary directly (~0.10s, ~3× faster), falling back to `npx`
+installed packages and spawns the local binary directly (~0.10s, ~4.7× faster), falling back to `npx`
 only when nothing installed satisfies the range. Because it matches a **range**, one global install
 serves many callers across versions — the advantage over pinning a single version into
 `node_modules`.
