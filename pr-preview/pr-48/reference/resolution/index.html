@@ -80,7 +80,7 @@ ancestors. The <strong>nearest</strong> install whose version satisfies the rang
 <code dir="auto">package.json</code> version is skipped rather than treated as a match.</p>
 <p><strong>Global</strong> — the package under <code dir="auto">npm root -g</code>, consulted only when no local install satisfies.</p>
 <p>This lookup is <strong>lazy</strong>. <code dir="auto">npm root -g</code> costs a full npm start-up
-(<a href="../../concepts/measurements/#where-upxs-own-38ms-goes">~75ms measured</a>), so a local hit never pays
+(<a href="../../concepts/measurements/#where-upxs-own-47ms-goes">~80ms measured</a>), so a local hit never pays
 for it.</p>
 <p><strong>Extra folders</strong> — each <code dir="auto">--root &lt;dir&gt;</code>, in the order given, consulted only when neither satisfies. The
 folder is the package itself, or holds it at <code dir="auto">&lt;dir&gt;/&lt;pkg&gt;</code>; either way the <code dir="auto">package.json</code> name must
