@@ -1,5 +1,11 @@
 # @cyberuni/upx
 
+## 0.4.2
+
+### Patch Changes
+
+- c540ae6: Update the README measurement table for `@cyberuni/upx` 0.4.1.
+
 ## 0.4.1
 
 ### Patch Changes
