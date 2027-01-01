@@ -15,47 +15,49 @@ narrowed considerably as npm has got faster.
   **median**, with min/max as the spread.
 - **Cache state:** warm. The npx cache was populated by a serial run before timing, so the `npx` rows
   are its *best* case, not a cold-start worst case.
-- **Environment:** Node v26.7.0, npm 12.0.2, Linux 6.18 (WSL2).
+- **Environment:** Node v26.7.0, npm 12.0.2, pnpm 12.31.0, `@cyberuni/upx` 0.4.1 installed from npm,
+  Linux 6.12 (KVM, Ubuntu 24.04, 4 vCPU). Load average stayed between 0.36 and 0.84 for the run.
 
 ## Results
 
 | Path | Median | Min–max | vs `npx` |
 | --- | --- | --- | --- |
-| `npx <cli>@<version>` | 315ms | 302–341ms | 1.0× |
-| `npx --no-install` (cached) | 290ms | 285–327ms | 1.1× |
-| `pnpm exec <cli>` | 440ms | 414–474ms | 0.7× |
-| **`upx <cli>@<range>` (local hit)** | **106ms** | 101–120ms | **3.0×** |
-| `upx` miss → `npx` fallback | 701ms | 681–906ms | 0.4× |
-| `node_modules/.bin/<cli>` | 68ms | 62–87ms | 4.7× |
-| `node -e ''` (cold-start floor) | 22ms | 20–27ms | 14.5× |
+| `npx <cli>@<version>` | 484ms | 462–527ms | 1.0× |
+| `npx --no-install` (cached) | 497ms | 462–528ms | 1.0× |
+| `pnpm exec <cli>` | 78ms | 72–85ms | 6.2× |
+| **`upx <cli>@<range>` (local hit)** | **104ms** | 97–110ms | **4.7×** |
+| `upx` miss → `npx` fallback | 602ms | 584–632ms | 0.8× |
+| `node_modules/.bin/<cli>` | 57ms | 53–63ms | 8.5× |
+| `node -e ''` (cold-start floor) | 23ms | 20–26ms | 21.0× |
 
 ## Reading the table
 
-**`upx` is ~3× faster than `npx`, not 10×.** Earlier figures for this tool claimed roughly 1s for
-`npx` and a 10× win. On npm 12 a warm `npx` call is ~315ms, so the same absolute `upx` time is a much
-smaller multiple. The ordering is unchanged; the headline number is not. If you are reading an older
-claim of 10×, it was measured against a slower npm.
+**`upx` is ~4.7× faster than `npx`, not 10×.** Earlier figures for this tool claimed roughly 1s for
+`npx` and a 10× win. On npm 12 a warm `npx` call is ~484ms, so the same absolute `upx` time is a much
+smaller multiple. The ordering against `npx` is unchanged; the headline number is not. If you are
+reading an older claim of 10×, it was measured against a slower npm.
 
 **A miss is worse than never having tried.** The fallback path pays `upx`'s own start-up *and then*
-the full `npx` cost — 701ms against 315ms for calling `npx` directly. `upx` is a win only when it
+the full `npx` cost — 602ms against 484ms for calling `npx` directly. `upx` is a win only when it
 hits. Point it at ranges you know are installed; a range that usually misses is a pessimisation.
 
-**`pnpm exec` is the slowest path here**, not a middle ground. The ~440ms is package-manager
-start-up, and it only works where the package is a declared dependency.
+**`pnpm exec` is fast here**, 78ms median on pnpm 12.31.0, and it only works where the package is a
+declared dependency. A declared dependency is still better served by the package manager than by
+`upx`.
 
-**`npx --no-install` barely helps.** With a warm cache, skipping the install check saves ~25ms. The
-cost is npm's own start-up, not the registry.
+**`npx --no-install` does not help on this run.** With a warm cache, the median is 497ms against
+484ms for plain `npx`, and the two spreads overlap. The cost is npm's own start-up, not the registry.
 
-**The floor is ~68ms**, the direct `.bin` call — node's 22ms cold start plus the CLI's own load. That
-is what `upx` is spending 106ms to approximate without hardcoding a path or a version.
+**The floor is ~57ms**, the direct `.bin` call — node's 23ms cold start plus the CLI's own load. That
+is what `upx` is spending 104ms to approximate without hardcoding a path or a version.
 
-## Where `upx`'s own 38ms goes
+## Where `upx`'s own 47ms goes
 
-`upx` adds ~38ms over the direct `.bin` call: one extra node process (~22ms) plus walking ancestor
+`upx` adds ~47ms over the direct `.bin` call: one extra node process (~23ms) plus walking ancestor
 `node_modules` directories and reading the matching `package.json`.
 
-A **global** hit costs more. Locating the global root shells out to `npm root -g`, measured at 75ms
+A **global** hit costs more. Locating the global root shells out to `npm root -g`, measured at 80ms
 median here — comparable to everything else `upx` does put together. That lookup is deliberately
 **lazy**: it runs only after every local install has been ruled out, so a local hit never pays for
-it. Before that was made lazy, every call paid the 75ms and the local-hit path measured 169ms rather
-than 106ms.
+it. Before that was made lazy, every call paid a full `npm root -g` and the local-hit path measured
+169ms rather than 106ms on the earlier toolchain.

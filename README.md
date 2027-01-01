@@ -24,20 +24,20 @@ npm i -g @cyberuni/upx
 
 ## Why
 
-`npx <pkg>@<version>` pays roughly **300ms per call** — registry resolution plus spawn — *even when
+`npx <pkg>@<version>` pays roughly **480ms per call** — registry resolution plus spawn — *even when
 the package is already in the npx cache*, and it never reuses a globally installed copy. That is
 small once and expensive in aggregate: a script or an agent skill that shells out to a CLI dozens of
 times per run spends seconds of its wall clock inside the runner.
 
 | Path | Median | vs `npx` |
 | --- | --- | --- |
-| `npx <cli>@<version>` | 315ms | 1.0× |
-| `pnpm exec <cli>` | 440ms | 0.7× |
-| **`upx <cli>@<range>`** | **106ms** | **3.0×** |
-| `node_modules/.bin/<cli>` | 68ms | 4.7× |
+| `npx <cli>@<version>` | 484ms | 1.0× |
+| `pnpm exec <cli>` | 78ms | 6.2× |
+| **`upx <cli>@<range>`** | **104ms** | **4.7×** |
+| `node_modules/.bin/<cli>` | 57ms | 8.5× |
 
-<sub>Node 26.7.0, npm 12.0.2, warm cache, median of 21 runs against `gherkin-cli`. Older claims of a
-10× win were measured against a much slower npm — see
+<sub>Node 26.7.0, npm 12.0.2, pnpm 12.31.0, `@cyberuni/upx` 0.4.1, warm cache, median of 21 runs
+against `gherkin-cli`. Older claims of a 10× win were measured against a much slower npm — see
 [Measurements](https://cyberuni.github.io/upx/concepts/measurements/) for the method, and re-run it
 before quoting it.</sub>
 

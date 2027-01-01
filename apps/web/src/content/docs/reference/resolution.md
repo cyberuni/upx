@@ -37,7 +37,7 @@ ancestors. The **nearest** install whose version satisfies the range wins. An in
 **Global** — the package under `npm root -g`, consulted only when no local install satisfies.
 
 This lookup is **lazy**. `npm root -g` costs a full npm start-up
-([~75ms measured](../../concepts/measurements/#where-upxs-own-38ms-goes)), so a local hit never pays
+([~80ms measured](../../concepts/measurements/#where-upxs-own-47ms-goes)), so a local hit never pays
 for it.
 
 **Extra folders** — each `--root <dir>`, in the order given, consulted only when neither satisfies. The
