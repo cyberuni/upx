@@ -438,6 +438,29 @@ process.stdout.write(process.env.FAKE_GLOBAL_ROOT + '\\n')
 	expect(fs.readFileSync(envFile, 'utf8')).toBe('false')
 })
 
+// ── -y / --yes ──
+
+test.each(['-y', '--yes'])('%s before the spec runs an installed copy, and stays out of its arguments', (flag) => {
+	const result = run([flag, 'tool-a@^1.0.0', 'build'])
+	expect(result.stdout).toBe('TOOL-A-LOCAL build\n')
+	expect(result.status).toBe(0)
+})
+
+test.each(['-y', '--yes'])('%s before the spec reaches npx ahead of the package', (flag) => {
+	const result = run([flag, 'cowsay@^1.0.0', 'hi'])
+	expect(result.stdout).toBe(`NPX-SHIM ${flag} cowsay@^1.0.0 hi\n`)
+	expect(result.status).toBe(0)
+})
+
+test.each(['-y', '--yes'])("a %s after the spec reaches the package's CLI unchanged", (flag) => {
+	expect(run(['tool-a@^1.0.0', flag]).stdout).toBe(`TOOL-A-LOCAL ${flag}\n`)
+	expect(run(['cowsay@^1.0.0', flag]).stdout).toBe(`NPX-SHIM cowsay@^1.0.0 ${flag}\n`)
+})
+
+test('--help documents -y and --yes', () => {
+	expect(run(['--help']).stdout).toContain('-y, --yes')
+})
+
 // ── --root ──
 
 function pluginDir(): string {

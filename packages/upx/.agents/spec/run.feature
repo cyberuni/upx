@@ -173,6 +173,37 @@ Feature: upx — the local-first package runner
     Then the exit code is 1
     And stderr contains "--bogus"
 
+  # ── -y / --yes ──
+
+  Scenario Outline: -y or --yes before the spec runs an installed copy
+    When I run "upx <flag> tool-a@^1.0.0 build"
+    Then stdout contains "TOOL-A-LOCAL build"
+    And stdout does not contain "<flag>"
+    And the exit code is 0
+
+    Examples:
+      | flag  |
+      | -y    |
+      | --yes |
+
+  Scenario Outline: -y or --yes before the spec reaches npx ahead of the package
+    When I run "upx <flag> cowsay@^1.0.0 hi"
+    Then stdout contains "NPX-SHIM <flag> cowsay@^1.0.0 hi"
+
+    Examples:
+      | flag  |
+      | -y    |
+      | --yes |
+
+  Scenario Outline: -y or --yes after the package spec is forwarded to the child
+    When I run "upx tool-a@^1.0.0 <flag>"
+    Then stdout contains "TOOL-A-LOCAL <flag>"
+
+    Examples:
+      | flag  |
+      | -y    |
+      | --yes |
+
   # ── --local-only ──
 
   Scenario: --local-only runs a satisfying local install, exactly as without the flag
@@ -369,6 +400,10 @@ Feature: upx — the local-first package runner
     Then the exit code is 0
     And stdout contains "--local-only"
     And stdout contains "127"
+
+  Scenario: --help documents -y and --yes
+    When I run "upx --help"
+    Then stdout contains "-y, --yes"
 
   Scenario: --help documents --root
     When I run "upx --help"

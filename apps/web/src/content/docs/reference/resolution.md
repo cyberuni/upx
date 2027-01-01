@@ -3,10 +3,11 @@ title: Resolution
 description: Exactly how upx turns <pkg>@<range> into a running binary, including every fail-loud case.
 ---
 
-`upx <pkg>@<range> [args…]`
+`upx [-y] [--local-only] [--root <dir>]… <pkg>@<range> [args…]`
 
 Everything from the package spec onward belongs to the child. `upx`'s own flags are recognised only
-*before* the spec; an unknown flag there is a fail-loud error.
+*before* the spec; an unknown flag there is a fail-loud error. `-y` and `--yes` are accepted there as
+`npx` accepts them: they change nothing when an installed copy runs, and reach `npx` on a miss.
 
 ## Algorithm
 
@@ -68,7 +69,7 @@ On a match, spawn the resolved binary with the child arguments, inheriting stdio
 child's exit code. A binary without its execute bit runs through the interpreter its `#!` line names.
 
 On no match, run `npx` with the package spec **exactly as given** — `npx <pkg>` for a bare package,
-`npx <pkg>@<range>` otherwise — plus the child arguments, pass the exit code through, and print a
+`npx <pkg>@<range>` otherwise — plus the child arguments, with any `-y` or `--yes` ahead of the spec, pass the exit code through, and print a
 one-line notice to stderr:
 
 ```text
